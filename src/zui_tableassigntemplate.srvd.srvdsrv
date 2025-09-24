@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_TableAssignTemplate_S'
+define service ZUI_TABLEASSIGNTEMPLATE {
+  expose ZI_TABLEASSIGNTEMPLATE_S as TableAssignTemplAll;
+  expose ZI_TABLEASSIGNTEMPLATE as TableAssignTemplate;
+}

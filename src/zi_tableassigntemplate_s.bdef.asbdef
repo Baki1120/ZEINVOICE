@@ -1,0 +1,94 @@
+managed with additional save implementation in class ZBP_I_TABLEASSIGNTEMPLATE_S unique;
+strict;
+with draft;
+define behavior for ZI_TableAssignTemplate_S alias TableAssignTemplAll
+draft table ZTB_EINV_AS_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare {
+    validation TableAssignTemplate ~ ValidateDataConsistency;
+  }
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _TableAssignTemplate { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; }
+
+  side effects {
+    action SelectCustomizingTransptReq affects $self;
+  }
+
+}
+
+define behavior for ZI_TableAssignTemplate alias TableAssignTemplate ##UNMAPPED_FIELD
+persistent table ZTB_EINV_ASGN
+draft table ZTB_EINV_ASGN_D
+etag master LocalLastChangedAt
+lock dependent by _TableAssignTemplAll
+authorization dependent by _TableAssignTemplAll
+{
+  field ( mandatory : create )
+   Companycode,
+   Businessplace;
+
+  field ( readonly )
+   SingletonID,
+   LastChangedAt,
+   LocalLastChangedAt,
+   ConfigDeprecationCode,
+   ConfigDeprecationCode_Critlty;
+
+  field ( readonly : update )
+   Companycode,
+   Businessplace;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+
+  update( features : global );
+  delete( features : instance );
+
+  action ( features : instance ) Deprecate result [1] $self;
+  action ( features : instance ) Invalidate result [1] $self;
+  factory action ( features : instance ) Copy parameter ZD_CopyTableAssignTemplateP [1];
+
+  mapping for ZTB_EINV_ASGN
+  {
+    Companycode = COMPANYCODE;
+    Businessplace = BUSINESSPLACE;
+    ActiveFrom = ACTIVE_FROM;
+    ConfigDeprecationCode = CONFIGDEPRECATIONCODE;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _TableAssignTemplAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+  validation ValidateDataConsistency on save { create; update; }
+
+}
