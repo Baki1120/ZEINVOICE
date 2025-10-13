@@ -1,0 +1,97 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'EinvTableMappingSer', 
+    typeNamePlural: 'EinvTableMappingSers', 
+    title: {
+      type: #STANDARD, 
+      label: 'Einv: Table Mapping Serial', 
+      value: 'Companycode'
+    }
+  }
+}
+annotate view ZI_EinvTableMappingSer with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_EinvTableMappingSer', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Einv: Table Mapping Serial', 
+    position: 1 
+  } ]
+  Companycode;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Businessplace;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'Vat Regist No'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'Vat Regist No'
+  } ]
+  Vatno;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'Sales Org'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'Sales Org'
+  } ]
+  Salesorg;
+  
+  @UI.identification: [ {
+    position: 5 , 
+    label: 'Type'
+  } ]
+  @UI.lineItem: [ {
+    position: 5 , 
+    label: 'Type'
+  } ]
+  Type;
+  
+  @UI.identification: [ {
+    position: 6 , 
+    label: 'Form'
+  } ]
+  @UI.lineItem: [ {
+    position: 6 , 
+    label: 'Form'
+  } ]
+  Form;
+  
+  @UI.identification: [ {
+    position: 7 , 
+    label: 'Serial'
+  } ]
+  @UI.lineItem: [ {
+    position: 7 , 
+    label: 'Serial'
+  } ]
+  Serial;
+  
+  @UI.identification: [ {
+    position: 8 , 
+    label: 'Valid from'
+  } ]
+  @UI.lineItem: [ {
+    position: 8 , 
+    label: 'Valid from'
+  } ]
+  Validfrom;
+}

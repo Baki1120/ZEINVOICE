@@ -1,0 +1,87 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'EinvTableMappingLog', 
+    typeNamePlural: 'EinvTableMappingLogs', 
+    title: {
+      type: #STANDARD, 
+      label: 'Einv: Table Mapping Login', 
+      value: 'Companycode'
+    }
+  }
+}
+annotate view ZI_EinvTableMappingLog with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_EinvTableMappingLog', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Einv: Table Mapping Login', 
+    position: 1 
+  } ]
+  Companycode;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Businessplace;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'User name'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'User name'
+  } ]
+  Username;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'Password'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'Password'
+  } ]
+  Password;
+  
+  @UI.identification: [ {
+    position: 5 , 
+    label: 'Account'
+  } ]
+  @UI.lineItem: [ {
+    position: 5 , 
+    label: 'Account'
+  } ]
+  Account;
+  
+  @UI.identification: [ {
+    position: 6 , 
+    label: 'Account password'
+  } ]
+  @UI.lineItem: [ {
+    position: 6 , 
+    label: 'Account password'
+  } ]
+  Accountpass;
+  
+  @UI.identification: [ {
+    position: 7 , 
+    label: 'Link interface'
+  } ]
+  @UI.lineItem: [ {
+    position: 7 , 
+    label: 'Link interface'
+  } ]
+  Linkinterface;
+}

@@ -1,0 +1,5 @@
+@MappingRole: true
+define role ZI_EinvTableMappingLog {
+  grant select on ZI_EinvTableMappingLog
+  where ( ) = ASPECT pfcg_auth ( 'S_TABU_NAM', ACTVT = '03', TABLE = 'ZI_EINVTABLEMAPPINGLOG' );
+}

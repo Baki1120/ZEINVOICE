@@ -1,0 +1,97 @@
+managed with additional save implementation in class ZBP_I_EINVTABLEMAPPINGLOG_S unique;
+strict;
+with draft;
+define behavior for ZI_EinvTableMappingLog_S alias EinvTableMappingAll
+draft table ZTB_EINV_LO_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _EinvTableMappingLog { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; }
+
+  side effects {
+    action SelectCustomizingTransptReq affects $self;
+  }
+
+}
+
+define behavior for ZI_EinvTableMappingLog alias EinvTableMappingLog ##UNMAPPED_FIELD
+persistent table ZTB_EINV_LOGIN
+draft table ZTB_EINV_LOGI_D
+etag master LocalLastChangedAt
+lock dependent by _EinvTableMappingAll
+authorization dependent by _EinvTableMappingAll
+{
+  field ( mandatory : create )
+   Companycode,
+   Businessplace;
+
+  field ( readonly )
+   SingletonID,
+   CreatedAt,
+   CreatedBy,
+   LastChangedAt,
+   LastChangedBy,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Companycode,
+   Businessplace;
+
+  field ( notrigger )
+   SingletonID,
+   CreatedAt,
+   CreatedBy,
+   LastChangedAt,
+   LastChangedBy,
+   LocalLastChangedAt;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZTB_EINV_LOGIN
+  {
+    Companycode = COMPANYCODE;
+    Businessplace = BUSINESSPLACE;
+    Username = USERNAME;
+    Password = PASSWORD;
+    Account = ACCOUNT;
+    Accountpass = ACCOUNTPASS;
+    Linkinterface = LINKINTERFACE;
+    CreatedAt = CREATED_AT;
+    CreatedBy = CREATED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _EinvTableMappingAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+
+}

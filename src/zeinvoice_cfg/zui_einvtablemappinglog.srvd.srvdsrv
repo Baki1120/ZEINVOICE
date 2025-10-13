@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_EinvTableMappingLog_S'
+define service ZUI_EINVTABLEMAPPINGLOG {
+  expose ZI_EINVTABLEMAPPINGLOG_S as EinvTableMappingAll;
+  expose ZI_EINVTABLEMAPPINGLOG as EinvTableMappingLog;
+}

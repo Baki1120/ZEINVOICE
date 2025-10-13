@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_EinvTableMappingSer_S'
+define service ZUI_EINVTABLEMAPPINGSER {
+  expose ZI_EINVTABLEMAPPINGSER_S as EinvTableMappingAll;
+  expose ZI_EINVTABLEMAPPINGSER as EinvTableMappingSer;
+}
